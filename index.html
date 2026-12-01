@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CHESS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>CHESS</h1>
+    <p id="status">White's turn</p>
+    <div id="board"></div>
+    <div class="controls">
+        <button id="new-game">NEW GAME</button>
+        <button id="reset">RESET</button>
+        <button id="undo">UNDO</button>
+        <label><input type="checkbox" id="auto-flip"> Auto Flip board</label>
+    </div>
+    <div id="online">
+        <button id="create-room">Create A Game Room</button>
+        <input id="room-code" placehold="room-code" maxlength="5">
+        <button id="join-room">Join A Room</button>
+        <p id="online-status"></p>
+    </div>
+    <div id="promotion" class="hidden">
+        <button data-piece="q">♛</button>
+        <button data-piece="b">♝</button>
+        <button data-piece="r">♜</button>
+        <button data-piece="n">♞</button>
+    </div>
+    <script src="chess.min.js"></script>
+    <script src="peerjs.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
