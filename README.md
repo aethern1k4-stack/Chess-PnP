@@ -1,1 +1,1 @@
-nothing yet
+This project is a a Chess website that combines pass n play function and so on
