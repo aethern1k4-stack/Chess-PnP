@@ -5,11 +5,13 @@ body {
     align-items: center;
     gap: 12px;
     margin: 24px;  
+    background: #e4f7eb;
 }
 
 #board {
     display: grid;
-    grid-template-columns: repeat(8, 1fr);
+    grid-template-columns: repeat(8, minmax(0,1fr));
+    grid-template-rows: repeat(8, minmax(0,1fr));
     width: min(90vw, 560px);
     aspect-ratio: 1;
 
@@ -26,7 +28,9 @@ body {
 
 
 .square {
-    aspect-ratio: 1;
+    min-width: 0;
+    min-height: 0;
+    line-height: 1;
     display: flex;
     align-items: center;
     justify-content: center;
