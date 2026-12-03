@@ -89,6 +89,8 @@ function squareClickerCalling(name) {
     if (game.game_over()) return;
     if (gonnagetPromotion) return;
 
+    if (vsC && game.turn() === CPUc) return;
+
     if (HostinColor && game.turn() !== HostinColor) return;
 
     const move= legalMoves.find(m => m.to === name);
@@ -118,6 +120,7 @@ function squareClickerCalling(name) {
         }
     }
     render();
+    EngineCallMove();
 }
 
 document.getElementById("undo").addEventListener("click", () => {
@@ -169,6 +172,7 @@ document.querySelectorAll("#promotion button").forEach(btn => {
         selected = null;
         legalMoves = [];
         render();
+        EngineCallMove();
     })
 })
 
@@ -262,5 +266,37 @@ document.getElementById("join-room").addEventListener("click", () => {
     peer.on("error", (err) => onlinestatus("Error: " + err.type));
     
 })
+
+const engine= new Worker("stockfish-19-lite-single.js")
+let vsC = false;
+let CPUc = "b";
+
+engine.onmessage = (e) => {
+    const Line = typeof e === "string" ? e : e.data;
+    if (typeof Line !== "string" )return;
+    if (Line.startsWith ("bestmove")) {
+        let Mover = Line.split(" ")[1];
+        game.move({ from: Mover.slice(0,2), to: Mover.slice(2,4), promotion: Mover[4] });
+        render();
+    }
+};
+
+document.getElementById("vs-computer").addEventListener("click", () => {
+    vsC = true;
+    CPUc = "b";
+    game.reset();
+    selected = null;
+    legalMoves = [];
+    render();
+})
+
+engine.postMessage("uci");
+engine.postMessage("setoption name Skill Level value 3");
+
+function EngineCallMove() {
+    if (!vsC || game.game_over() || game.turn() !== CPUc) return;
+    engine.postMessage("position fen " + game.fen());
+    engine.postMessage("go movetime 1000");
+}
 
 render();
