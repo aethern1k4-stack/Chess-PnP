@@ -19,6 +19,7 @@ const PIECES = {
     BP: "♟",
 };
 
+
 const game = new Chess();
 let selected = null;
 let legalMoves = [];
@@ -28,6 +29,15 @@ let conn = null;
 let HostinColor= null;
 
 let gonnagetPromotion = null;
+let TMoveCount = 0;
+
+
+function shaker() {
+    document.body.classList.remove("shake");
+    void document.body.offsetWidth;
+    document.body.classList.add("shake");
+};
+
 
 function render() {;
     boardE1.innerHTML = "";
@@ -37,6 +47,13 @@ function render() {;
 
     const history = game.history({ verbose: true });
     const last  = history[history.length-1];
+
+    if (history.length > TMoveCount && last && (last.flags.includes("c") || last.flags.includes("e"))) {
+        shaker();
+        console.log(last.flags);
+    }
+
+    TMoveCount = history.length;
 
     for (let row = 0; row < 8; row++) {
         for (let col = 0; col < 8; col++) {
@@ -58,7 +75,10 @@ function render() {;
             const piece = position[r][c];
             if (piece) {
                 const code = piece.color.toUpperCase() + piece.type.toUpperCase();
-                square.textContent = PIECES[code];
+                const pieceE1 = document.createElement("span");
+                pieceE1.className = "piece";
+                pieceE1.textContent = PIECES[code];
+                square.appendChild(pieceE1);
             }
 
             if (piece &&piece.type === "k" && piece.color ===game.turn() && game.in_check()) {
@@ -207,7 +227,6 @@ function connectorlink() {
         render();
         onlinestatus("Connection Completed! You are " + (HostinColor === "w" ? "White" : "Black"))
     });
-
 
 
 
