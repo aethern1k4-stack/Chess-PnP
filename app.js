@@ -5,18 +5,18 @@ const boardE1 = document.getElementById("board");
 const autoFlipE1 = document.getElementById("auto-flip");
 
 const PIECES = {
-    WK: "♔",
-    WQ: "♕",
-    WR: "♖",
-    WB: "♗",
-    WN: "♘",
-    WP: "♙",
-    BK: "♚",
-    BQ: "♛",
-    BR: "♜",
-    BB: "♝",
-    BN: "♞",
-    BP: "♟",
+    WK: "\u2654",
+    WQ: "\u2655",
+    WR: "\u2656",
+    WB: "\u2657",
+    WN: "\u2658",
+    WP: "\u2659",
+    BK: "\u265A",
+    BQ: "\u265B",
+    BR: "\u265C",
+    BB: "\u265D",
+    BN: "\u265E",
+    BP: "\u265F\uFE0E",
 };
 
 

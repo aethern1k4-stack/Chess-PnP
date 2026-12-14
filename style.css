@@ -71,7 +71,7 @@ body {
 .light { background: #ffffff; }
 .dark { background: #a1b4ff; }
 
-.white-piece { color: #fff; text-shadow: 0 0 2px #000;}
+.white-piece { color: #fff; text-shadow: 0 0 2px #000; }
 .black-piece { color: #111; }
 
 
@@ -139,6 +139,7 @@ body {
     transform: rotateX(calc(var(--tilt) * -1));
     transform-origin: 50% 85%;
     text-shadow: 0 6px 6px rgba(0, 0, 0, 0.5);
+
 }
 
 
